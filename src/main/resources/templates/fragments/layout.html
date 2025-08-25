@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${title} ? ${title} + ' - Kamvithy' : 'Kamvithy - Event Management Platform'">Kamvithy</title>
-    <link rel="icon" th:href="@{/icon/kamvithylogo.png}" type="image/png">
+    <link rel="icon" th:href="@{/icon/kamvithyicon.png}" type="image/png">
     <link th:href="@{/webjars/bootstrap/dist/css/bootstrap.min.css}" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link th:href="@{/css/style.css}" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary gradient-shadow-bottom">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
                 <img th:src="@{/icon/kamvithylogo.png}" alt="Kamvithy" class="navbar-brand-logo me-2" width="88" height="22">
@@ -123,7 +123,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-light py-4 mt-5 gradient-shadow-top">
+    <footer class="bg-dark text-light py-4 mt-5">
         <div class="container">
             <div class="row">
                 <div class="col-md-6">

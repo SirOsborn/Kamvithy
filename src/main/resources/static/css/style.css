@@ -64,35 +64,6 @@ body {
     border-radius: var(--border-radius);
 }
 
-/* Gradient fade shadows */
-.gradient-shadow-bottom {
-    position: relative;
-}
-.gradient-shadow-bottom::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px; /* render just outside element */
-    height: 18px;
-    pointer-events: none;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0));
-}
-
-.gradient-shadow-top {
-    position: relative;
-}
-.gradient-shadow-top::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -1px;
-    height: 18px;
-    pointer-events: none;
-    background: linear-gradient(to top, rgba(0,0,0,0.25), rgba(0,0,0,0));
-}
-
 /* Navbar brand logo (handles non-transparent white backgrounds gracefully) */
 .navbar-brand-logo {
     height: 30px;
@@ -144,6 +115,17 @@ footer.bg-dark a:hover {
 .hero-image {
     position: relative;
     z-index: 2;
+}
+
+/* Hero logo sizing */
+.hero-logo {
+    height: 72px;
+    width: auto;
+    display: inline-block;
+    border-radius: 8px;
+    padding: 4px;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
 }
 
 /* Card enhancements */
