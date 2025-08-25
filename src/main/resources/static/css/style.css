@@ -64,6 +64,60 @@ body {
     border-radius: var(--border-radius);
 }
 
+/* Gradient fade shadows */
+.gradient-shadow-bottom {
+    position: relative;
+}
+.gradient-shadow-bottom::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px; /* render just outside element */
+    height: 18px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0));
+}
+
+.gradient-shadow-top {
+    position: relative;
+}
+.gradient-shadow-top::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 18px;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0,0,0,0.25), rgba(0,0,0,0));
+}
+
+/* Navbar brand logo (handles non-transparent white backgrounds gracefully) */
+.navbar-brand-logo {
+    height: 30px;
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+    object-fit: contain;
+    border-radius: 6px;
+    padding: 2px;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+
+/* Footer readability on dark background */
+footer.bg-dark {
+    color: rgba(255,255,255,0.75);
+}
+footer.bg-dark a {
+    color: #f8f9fa;
+}
+footer.bg-dark a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
 .navbar-nav .nav-link.active {
     background-color: rgba(255, 255, 255, 0.2);
     border-radius: var(--border-radius);
