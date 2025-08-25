@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html layout:decorate="~{fragments/layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>About - Kamvithy Event Platform</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Page Header -->
+        <section class="bg-primary text-white py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="display-4 fw-bold mb-3">About Kamvithy</h1>
+                        <p class="lead">
+                            Connecting Cambodia through events, workshops, and learning opportunities
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Mission -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold mb-4">Our Mission</h2>
+                        <p class="text-muted mb-4">
+                            Kamvithy (កម្មវិធី) is dedicated to fostering community growth and knowledge sharing 
+                            across Cambodia. Our platform bridges the gap between event organizers and participants, 
+                            making it easier than ever to discover, organize, and attend meaningful events.
+                        </p>
+                        <p class="text-muted mb-4">
+                            Whether you're looking to expand your professional skills, connect with like-minded 
+                            individuals, or share your expertise with others, Kamvithy provides the tools and 
+                            community to make it happen.
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a th:href="@{/events}" class="btn btn-primary">
+                                <i class="fas fa-calendar me-2"></i>Explore Events
+                            </a>
+                            <a th:href="@{/register}" class="btn btn-outline-primary">
+                                <i class="fas fa-user-plus me-2"></i>Join Community
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <div class="mission-icons">
+                            <div class="row">
+                                <div class="col-4 mb-4">
+                                    <i class="fas fa-users display-4 text-primary mb-3"></i>
+                                    <h6>Community</h6>
+                                </div>
+                                <div class="col-4 mb-4">
+                                    <i class="fas fa-graduation-cap display-4 text-success mb-3"></i>
+                                    <h6>Learning</h6>
+                                </div>
+                                <div class="col-4 mb-4">
+                                    <i class="fas fa-handshake display-4 text-info mb-3"></i>
+                                    <h6>Networking</h6>
+                                </div>
+                                <div class="col-4 mb-4">
+                                    <i class="fas fa-lightbulb display-4 text-warning mb-3"></i>
+                                    <h6>Innovation</h6>
+                                </div>
+                                <div class="col-4 mb-4">
+                                    <i class="fas fa-globe-asia display-4 text-danger mb-3"></i>
+                                    <h6>Local Focus</h6>
+                                </div>
+                                <div class="col-4 mb-4">
+                                    <i class="fas fa-rocket display-4 text-purple mb-3"></i>
+                                    <h6>Growth</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What We Offer -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-12 text-center">
+                        <h2 class="fw-bold mb-3">What We Offer</h2>
+                        <p class="text-muted">Comprehensive event management solutions for Cambodia</p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-search fa-2x"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3">Event Discovery</h5>
+                                <p class="text-muted">
+                                    Find workshops, seminars, conferences, and training sessions that match your interests 
+                                    and professional goals with our advanced search and filtering system.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="feature-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-calendar-plus fa-2x"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3">Event Management</h5>
+                                <p class="text-muted">
+                                    Organizers can easily create, manage, and promote their events with our intuitive 
+                                    platform. Track registrations, communicate with participants, and analyze event success.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="feature-icon bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-mouse-pointer fa-2x"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3">Easy Registration</h5>
+                                <p class="text-muted">
+                                    Simple, streamlined registration process for participants. One-click registration, 
+                                    automatic confirmations, and seamless event management from your personal dashboard.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="feature-icon bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-mobile-alt fa-2x"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3">Mobile Friendly</h5>
+                                <p class="text-muted">
+                                    Access Kamvithy from any device. Our responsive design ensures a seamless experience 
+                                    whether you're using a smartphone, tablet, or desktop computer.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="feature-icon bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-language fa-2x"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3">Khmer Support</h5>
+                                <p class="text-muted">
+                                    Full support for Khmer language and local context. Create events in both English and 
+                                    Khmer to reach the widest possible audience in Cambodia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="feature-icon bg-purple text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-shield-alt fa-2x"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3">Secure Platform</h5>
+                                <p class="text-muted">
+                                    Your data and privacy are protected with industry-standard security measures. 
+                                    Safe registration, secure user accounts, and protected personal information.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Impact -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 order-lg-2">
+                        <h2 class="fw-bold mb-4">Our Impact in Cambodia</h2>
+                        <p class="text-muted mb-4">
+                            Since our launch, Kamvithy has been instrumental in strengthening Cambodia's professional 
+                            and educational communities. We've facilitated connections that have led to new business 
+                            partnerships, career opportunities, and knowledge transfer across various industries.
+                        </p>
+                        <div class="impact-stats">
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <div class="stat-item text-center">
+                                        <h3 class="text-primary fw-bold" th:text="${totalEvents ?: '50+'}">50+</h3>
+                                        <small class="text-muted">Events Hosted</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="stat-item text-center">
+                                        <h3 class="text-success fw-bold" th:text="${totalUsers ?: '200+'}">200+</h3>
+                                        <small class="text-muted">Active Members</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="stat-item text-center">
+                                        <h3 class="text-info fw-bold" th:text="${totalOrganizers ?: '25+'}">25+</h3>
+                                        <small class="text-muted">Organizers</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="stat-item text-center">
+                                        <h3 class="text-warning fw-bold" th:text="${totalRegistrations ?: '500+'}">500+</h3>
+                                        <small class="text-muted">Connections Made</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-lg-1 text-center">
+                        <div class="impact-visual">
+                            <i class="fas fa-map-marked-alt display-1 text-primary mb-4"></i>
+                            <div class="d-flex justify-content-center gap-4">
+                                <div class="text-center">
+                                    <i class="fas fa-city fa-2x text-info mb-2"></i>
+                                    <br><small class="text-muted">Phnom Penh</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-mountain fa-2x text-success mb-2"></i>
+                                    <br><small class="text-muted">Siem Reap</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-water fa-2x text-primary mb-2"></i>
+                                    <br><small class="text-muted">Sihanoukville</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-5 bg-primary text-white">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-3">Join the Kamvithy Community</h2>
+                <p class="lead mb-4">
+                    Be part of Cambodia's growing network of learners, professionals, and innovators.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a th:href="@{/register}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Join as Participant
+                    </a>
+                    <a th:href="@{/register?type=organizer}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-calendar-plus me-2"></i>Become an Organizer
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

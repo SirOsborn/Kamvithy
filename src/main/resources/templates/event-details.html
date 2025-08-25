@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html layout:decorate="~{fragments/layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title th:text="${event.title} + ' - Kamvithy'">Event Details - Kamvithy</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Breadcrumb -->
+        <nav class="bg-light py-2">
+            <div class="container">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/events}">Events</a></li>
+                    <li class="breadcrumb-item active" th:text="${event.title}">Event Title</li>
+                </ol>
+            </div>
+        </nav>
+
+        <!-- Event Header -->
+        <section class="py-4 bg-primary text-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-warning text-dark me-3" th:text="${event.type}">Workshop</span>
+                    <span class="badge me-3"
+                        th:classappend="${event.status == T(com.kamvithy.model.EventStatus).OPEN} ? 'bg-success' : 
+                                 (${event.status == T(com.kamvithy.model.EventStatus).FULL} ? 'bg-warning text-dark' : 
+                                 (${event.status == T(com.kamvithy.model.EventStatus).CLOSED} ? 'bg-danger' : 'bg-secondary'))"
+                        th:text="${event.status}">Open</span>
+                        </div>
+                        <h1 class="h2 mb-3" th:text="${event.title}">Event Title</h1>
+                        <p class="lead mb-0 opacity-75" th:text="${event.description}">Event description...</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <div class="bg-white text-dark rounded p-3 shadow">
+                            <div class="text-center">
+                                <h3 class="mb-1" th:if="${event.registrationFee == 0}">
+                                    <span class="text-success">Free</span>
+                                </h3>
+                                <h3 class="mb-1" th:if="${event.registrationFee > 0}">
+                                    <span class="text-primary" th:text="'$' + ${event.registrationFee}">$10</span>
+                                </h3>
+                                <small class="text-muted">Registration Fee</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cover Image -->
+        <section class="bg-light" th:if="${event.coverImageUrl}">
+            <div class="container py-3">
+                <div class="ratio ratio-21x9">
+                    <img th:src="${event.coverImageUrl}" alt="Event cover" style="object-fit: cover; width: 100%; height: 100%; border-radius: .5rem;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <!-- Main Content -->
+                    <div class="col-lg-8">
+                        <!-- Event Information -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>Event Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <h6 class="text-muted mb-1">
+                                            <i class="fas fa-calendar-alt me-1"></i>Date
+                                        </h6>
+                                        <p class="mb-0" th:text="${#temporals.format(event.startTime, 'EEEE, MMMM dd, yyyy')}">
+                                            Monday, January 15, 2025
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <h6 class="text-muted mb-1">
+                                            <i class="fas fa-clock me-1"></i>Time
+                                        </h6>
+                                        <p class="mb-0">
+                                            <span th:text="${#temporals.format(event.startTime, 'HH:mm')}">09:00</span>
+                                            <span th:if="${event.endTime}">
+                                                - <span th:text="${#temporals.format(event.endTime, 'HH:mm')}">17:00</span>
+                                            </span>
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <h6 class="text-muted mb-1">
+                                            <i class="fas fa-map-marker-alt me-1"></i>Location
+                                        </h6>
+                                        <p class="mb-0" th:text="${event.location}">Phnom Penh</p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <h6 class="text-muted mb-1">
+                                            <i class="fas fa-user-tie me-1"></i>Organizer
+                                        </h6>
+                                        <p class="mb-0" th:text="${event.organizer?.fullName ?: 'Unknown Organizer'}">John Doe</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Long Description -->
+                                <div class="mt-4" th:if="${event.description}">
+                                    <h6 class="text-muted mb-3">
+                                        <i class="fas fa-align-left me-1"></i>Description
+                                    </h6>
+                                    <div class="text-muted" th:utext="${#strings.replace(event.description, '\\n', '<br>')}">
+                                        Full event description with line breaks...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Registration Requirements -->
+                        <div class="card mb-4" th:if="${event.requirements}">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-clipboard-list me-2"></i>Requirements
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div th:utext="${#strings.replace(event.requirements, '\\n', '<br>')}" class="text-muted">
+                                    Event requirements...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Agenda -->
+                        <div class="card mb-4" th:if="${event.agenda}">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-list me-2"></i>Agenda
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div th:utext="${#strings.replace(event.agenda, '\\n', '<br>')}" class="text-muted">
+                                    Event agenda...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="col-lg-4">
+                        <!-- Registration Card -->
+                        <div class="card mb-4 shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-user-plus me-2"></i>Registration
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <!-- Participation Stats -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Participants:</span>
+                                        <span class="fw-bold">
+                                            <span th:text="${event.currentParticipants}">0</span>/<span th:text="${event.maxParticipants}">50</span>
+                                        </span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" 
+                                             th:style="'width: ' + (${event.currentParticipants} * 100 / ${event.maxParticipants}) + '%'"
+                                             th:classappend="${event.currentParticipants >= event.maxParticipants} ? 'bg-danger' : 'bg-success'">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Registration Deadline -->
+                                <div class="mb-3" th:if="${event.registrationDeadline}">
+                                    <small class="text-muted">Registration deadline:</small>
+                                    <div class="fw-bold" th:text="${#temporals.format(event.registrationDeadline, 'MMM dd, yyyy HH:mm')}">
+                                        Jan 14, 2025 23:59
+                                    </div>
+                                </div>
+
+                                <!-- Registration Actions -->
+                                <div class="d-grid gap-2">
+                                    <!-- For authenticated users -->
+                                    <div sec:authorize="isAuthenticated()">
+                                        <!-- User is already registered -->
+                                        <button class="btn btn-success btn-lg" disabled 
+                                                th:if="${userRegistered}">
+                                            <i class="fas fa-check me-2"></i>Already Registered
+                                        </button>
+                                        
+                                        <!-- User can register -->
+                    <button class="btn btn-primary btn-lg" 
+                        th:if="${!userRegistered and event.status == T(com.kamvithy.model.EventStatus).OPEN and event.currentParticipants < event.maxParticipants}"
+                                                onclick="registerForEvent(this)" 
+                                                th:data-event-id="${event.id}">
+                                            <i class="fas fa-user-plus me-2"></i>Register Now
+                                        </button>
+                                        
+                                        <!-- Event is full -->
+                    <button class="btn btn-warning btn-lg" disabled
+                        th:if="${!userRegistered and (event.status == T(com.kamvithy.model.EventStatus).FULL or event.currentParticipants >= event.maxParticipants)}">
+                                            <i class="fas fa-users me-2"></i>Event Full
+                                        </button>
+                                        
+                                        <!-- Registration closed -->
+                    <button class="btn btn-secondary btn-lg" disabled
+                        th:if="${!userRegistered and event.status == T(com.kamvithy.model.EventStatus).CLOSED}">
+                                            <i class="fas fa-lock me-2"></i>Registration Closed
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- For guest users -->
+                                    <div sec:authorize="!isAuthenticated()">
+                                        <a th:href="@{/login(redirect=${currentUrl})}" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Login to Register
+                                        </a>
+                                        <small class="text-muted text-center d-block mt-2">
+                                            Don't have an account? 
+                                            <a th:href="@{/register}" class="text-decoration-none">Sign up</a>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Share Event -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-share-alt me-2"></i>Share Event
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-primary btn-sm flex-fill" onclick="shareEvent('facebook')">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </button>
+                                    <button class="btn btn-outline-info btn-sm flex-fill" onclick="shareEvent('twitter')">
+                                        <i class="fab fa-twitter"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success btn-sm flex-fill" onclick="shareEvent('whatsapp')">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm flex-fill" onclick="copyEventLink()">
+                                        <i class="fas fa-link"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Organizer -->
+                        <div class="card" th:if="${event.organizer}">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-envelope me-2"></i>Contact Organizer
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <div class="mb-2">
+                                        <i class="fas fa-user-circle fa-3x text-muted"></i>
+                                    </div>
+                                    <h6 th:text="${event.organizer.fullName}">John Doe</h6>
+                                    <small class="text-muted" th:text="${event.organizer.email}">john@example.com</small>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <a th:href="@{'mailto:' + ${event.organizer.email} + '?subject=Inquiry about ' + ${event.title}}"
+                                       class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-envelope me-1"></i>Send Message
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Events -->
+    <section class="py-5 bg-light" th:if="${relatedEvents != null and !#lists.isEmpty(relatedEvents)}">
+            <div class="container">
+                <h3 class="text-center mb-4">Related Events</h3>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4" th:each="relatedEvent : ${relatedEvents}">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-warning text-dark" th:text="${relatedEvent.type}">Workshop</span>
+                                    <small th:text="${#temporals.format(relatedEvent.startTime, 'MMM dd')}">Jan 15</small>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title" th:text="${relatedEvent.title}">Related Event</h6>
+                                <p class="card-text text-muted" th:text="${#strings.abbreviate(relatedEvent.description, 80)}">
+                                    Event description...
+                                </p>
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    <span th:text="${relatedEvent.location}">Location</span>
+                                </small>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a th:href="@{/events/{id}(id=${relatedEvent.id})}" class="btn btn-outline-primary btn-sm w-100">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-5 bg-light" th:if="${relatedEvents == null or #lists.isEmpty(relatedEvents)}">
+            <div class="container text-center text-muted">
+                <i class="fas fa-calendar-day fa-2x mb-3"></i>
+                <p>No related events found.</p>
+            </div>
+        </section>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script>
+            // Event registration function
+            function registerForEvent(button) {
+                const eventId = button.getAttribute('data-event-id');
+                
+                button.disabled = true;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Registering...';
+                
+                fetch(`/api/events/${eventId}/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        button.innerHTML = '<i class="fas fa-check me-2"></i>Registered!';
+                        button.classList.remove('btn-primary');
+                        button.classList.add('btn-success');
+                        
+                        showAlert('Successfully registered for the event!', 'success');
+                        
+                        // Reload page to update participant count
+                        setTimeout(() => location.reload(), 2000);
+                    } else {
+                        throw new Error(data.message || 'Registration failed');
+                    }
+                })
+                .catch(error => {
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fas fa-user-plus me-2"></i>Register Now';
+                    showAlert(error.message || 'Registration failed. Please try again.', 'danger');
+                });
+            }
+            
+            // Share event functions
+            function shareEvent(platform) {
+                const url = encodeURIComponent(window.location.href);
+                const title = encodeURIComponent(document.title);
+                
+                let shareUrl;
+                switch(platform) {
+                    case 'facebook':
+                        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+                        break;
+                    case 'twitter':
+                        shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
+                        break;
+                    case 'whatsapp':
+                        shareUrl = `https://wa.me/?text=${title}%20${url}`;
+                        break;
+                }
+                
+                if (shareUrl) {
+                    window.open(shareUrl, '_blank', 'width=600,height=400');
+                }
+            }
+            
+            function copyEventLink() {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showAlert('Event link copied to clipboard!', 'success');
+                }).catch(() => {
+                    showAlert('Failed to copy link', 'danger');
+                });
+            }
+            
+            // Show alert function
+            function showAlert(message, type) {
+                const alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                // Insert at top of container
+                const container = document.querySelector('.container');
+                container.insertAdjacentHTML('afterbegin', alertHtml);
+                
+                // Auto dismiss after 5 seconds
+                setTimeout(() => {
+                    const alert = container.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+        </script>
+    </div>
+</body>
+</html>

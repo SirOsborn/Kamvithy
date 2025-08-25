@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html layout:decorate="~{fragments/layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Contact - Kamvithy Event Platform</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Page Header -->
+        <section class="bg-primary text-white py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="display-4 fw-bold mb-3">Contact Us</h1>
+                        <p class="lead">
+                            Get in touch with the Kamvithy team - we're here to help!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <!-- Contact Form -->
+                    <div class="col-lg-8">
+                        <div class="card shadow">
+                            <div class="card-header bg-white">
+                                <h3 class="mb-0">
+                                    <i class="fas fa-envelope me-2 text-primary"></i>
+                                    Send us a Message
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <form th:action="@{/contact}" method="post" id="contactForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="firstName" class="form-label">First Name *</label>
+                                            <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="lastName" class="form-label">Last Name *</label>
+                                            <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="email" class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="email" name="email" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" name="phone">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="subject" class="form-label">Subject *</label>
+                                        <select class="form-select" id="subject" name="subject" required>
+                                            <option value="">Choose a subject...</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="technical">Technical Support</option>
+                                            <option value="event-organization">Event Organization</option>
+                                            <option value="partnership">Partnership Opportunity</option>
+                                            <option value="feedback">Feedback & Suggestions</option>
+                                            <option value="billing">Billing & Payments</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label">Message *</label>
+                                        <textarea class="form-control" id="message" name="message" rows="6" 
+                                                  placeholder="Tell us how we can help you..." required></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+                                        <label class="form-check-label" for="newsletter">
+                                            Subscribe to our newsletter for event updates and platform news
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information Sidebar -->
+                    <div class="col-lg-4">
+                        <!-- Contact Details -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Contact Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="contact-item mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-envelope text-primary me-3"></i>
+                                        <div>
+                                            <h6 class="mb-1">Email</h6>
+                                            <small class="text-muted">
+                                                <a href="mailto:support@kamvithy.com" class="text-decoration-none">
+                                                    support@kamvithy.com
+                                                </a>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-phone text-success me-3"></i>
+                                        <div>
+                                            <h6 class="mb-1">Phone</h6>
+                                            <small class="text-muted">
+                                                <a href="tel:099992939" class="text-decoration-none">
+                                                    099 992 939
+                                                </a>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- No physical address or hours: online-only platform -->
+                            </div>
+                        </div>
+
+                        <!-- Social Media -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-share-alt me-2"></i>
+                                    Follow Us
+                                </h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <p class="text-muted mb-3">We’re on Facebook</p>
+                                <div class="d-flex justify-content-center">
+                                    <a href="https://www.facebook.com/profile.php?id=61579856580861" target="_blank" rel="noopener" class="btn btn-outline-primary">
+                                        <i class="fab fa-facebook-f me-2"></i>
+                                        Kamvithy - កម្មវិធី
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Link -->
+                        <div class="card shadow">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-question-circle me-2"></i>
+                                    Need Quick Help?
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted mb-3">
+                                    Check our frequently asked questions for instant answers to common queries.
+                                </p>
+                                <div class="d-grid">
+                                    <a href="#" class="btn btn-outline-warning">
+                                        <i class="fas fa-search me-2"></i>Browse FAQ
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- No map: online-only platform -->
+
+        <!-- Response Time Notice -->
+        <section class="py-3 bg-primary text-white">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p class="mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            We typically respond to all inquiries within 24 hours during business days.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script>
+            // Contact form submission
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                // Show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+                
+                // Simulate form submission (replace with actual form handling)
+                setTimeout(() => {
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                    
+                    // Show success message
+                    showAlert('Thank you for your message! We\'ll get back to you soon.', 'success');
+                    
+                    // Reset form
+                    this.reset();
+                }, 2000);
+            });
+            
+            // Show alert function
+            function showAlert(message, type) {
+                const alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                // Insert at top of form container
+                const formCard = document.querySelector('.card');
+                formCard.insertAdjacentHTML('beforebegin', alertHtml);
+                
+                // Auto dismiss after 5 seconds
+                setTimeout(() => {
+                    const alert = document.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+            
+            // Form validation feedback
+            document.addEventListener('DOMContentLoaded', function() {
+                const form = document.getElementById('contactForm');
+                const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+                
+                inputs.forEach(input => {
+                    input.addEventListener('blur', function() {
+                        if (this.value.trim() === '') {
+                            this.classList.add('is-invalid');
+                        } else {
+                            this.classList.remove('is-invalid');
+                            this.classList.add('is-valid');
+                        }
+                    });
+                    
+                    input.addEventListener('input', function() {
+                        if (this.classList.contains('is-invalid') && this.value.trim() !== '') {
+                            this.classList.remove('is-invalid');
+                            this.classList.add('is-valid');
+                        }
+                    });
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

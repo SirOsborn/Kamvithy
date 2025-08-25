@@ -1,0 +1,16 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	log
+	@static {
+		path /css/* /js/* /webjars/* /files/*
+	}
+	handle @static {
+		reverse_proxy app:8080
+	}
+	# All other routes to app
+	reverse_proxy app:8080
+}

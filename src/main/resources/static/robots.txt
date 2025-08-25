@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /actuator
+Disallow: /.env
+Disallow: /.git
+Allow: /
+
+Sitemap: https://kamvithy.site/sitemap.xml

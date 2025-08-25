@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html layout:decorate="~{fragments/layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Events - Kamvithy Event Platform</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Page Header -->
+        <section class="bg-primary text-white py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h1 class="h2 mb-0">
+                            <i class="fas fa-calendar me-2"></i>
+                            Discover Events កម្មវិធី
+                        </h1>
+                        <p class="mb-0 opacity-75">Find workshops, seminars, and community events</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search and Filter Section -->
+        <section class="py-4 bg-light">
+            <div class="container">
+                <form th:action="@{/events}" method="get" class="row g-3">
+                    <div class="col-md-4">
+                        <label for="search" class="form-label">Search Events</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control" id="search" name="search" 
+                                   th:value="${param.search}" placeholder="Search by title or description...">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="type" class="form-label">Type</label>
+                        <select class="form-select" id="type" name="type">
+                            <option value="">All Types</option>
+                            <option value="WORKSHOP" th:selected="${param.type == 'WORKSHOP'}">Workshop</option>
+                            <option value="SEMINAR" th:selected="${param.type == 'SEMINAR'}">Seminar</option>
+                            <option value="CONFERENCE" th:selected="${param.type == 'CONFERENCE'}">Conference</option>
+                            <option value="TRAINING" th:selected="${param.type == 'TRAINING'}">Training</option>
+                            <option value="NETWORKING" th:selected="${param.type == 'NETWORKING'}">Networking</option>
+                            <option value="OTHER" th:selected="${param.type == 'OTHER'}">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location" 
+                               th:value="${param.location}" placeholder="City or venue...">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="startDate" class="form-label">From Date</label>
+                        <input type="date" class="form-control" id="startDate" name="startDate" 
+                               th:value="${param.startDate}">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i>Search
+                            </button>
+                            <a th:href="@{/events}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>Clear
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Events Results -->
+        <section class="py-4">
+            <div class="container">
+                <!-- Results Header -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h4 class="mb-0" th:if="${events != null and !#lists.isEmpty(events)}">
+                            Found <span class="text-primary" th:text="${events.size()}">0</span> events
+                        </h4>
+                        <h4 class="mb-0" th:if="${events == null or #lists.isEmpty(events)}">
+                            No events found
+                        </h4>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="btn-group" role="group">
+                            <input type="radio" class="btn-check" name="view" id="grid-view" checked>
+                            <label class="btn btn-outline-primary" for="grid-view">
+                                <i class="fas fa-th"></i>
+                            </label>
+                            <input type="radio" class="btn-check" name="view" id="list-view">
+                            <label class="btn btn-outline-primary" for="list-view">
+                                <i class="fas fa-list"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events Grid -->
+                <div id="events-grid" class="row" th:if="${events != null and !#lists.isEmpty(events)}">
+                    <div class="col-lg-4 col-md-6 mb-4" th:each="event : ${events}">
+                        <div class="card h-100 shadow-sm event-card">
+                            <!-- Cover Image -->
+                            <div th:if="${event.coverImageUrl}" class="ratio ratio-16x9">
+                                <img th:src="${event.coverImageUrl}" class="card-img-top" alt="Event cover" style="object-fit: cover;">
+                            </div>
+                            <!-- Event Status Badge -->
+                            <div class="position-relative">
+                      <span class="badge position-absolute top-0 start-0 m-3 z-index-1"
+                          th:classappend="${event.status == T(com.kamvithy.model.EventStatus).OPEN} ? 'bg-success' : 
+                                     (${event.status == T(com.kamvithy.model.EventStatus).FULL} ? 'bg-warning text-dark' : 
+                                     (${event.status == T(com.kamvithy.model.EventStatus).CLOSED} ? 'bg-danger' : 'bg-secondary'))"
+                          th:text="${event.status}">Open</span>
+                            </div>
+
+                            <div class="card-header bg-primary text-white">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-warning text-dark" th:text="${event.type}">Workshop</span>
+                                    <small th:text="${#temporals.format(event.startTime, 'MMM dd, yyyy')}">Jan 15, 2025</small>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="${event.title}">Sample Event Title</h5>
+                                <p class="card-text text-muted" th:text="${#strings.abbreviate(event.description, 120)}">
+                                    Event description...
+                                </p>
+                                
+                                <div class="event-details mb-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                        <small th:text="${#temporals.format(event.startTime, 'EEEE, MMMM dd, yyyy')}">
+                                            Monday, January 15, 2025
+                                        </small>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-clock text-primary me-2"></i>
+                                        <small>
+                                            <span th:text="${#temporals.format(event.startTime, 'HH:mm')}">09:00</span>
+                                            <span th:if="${event.endTime}">
+                                                - <span th:text="${#temporals.format(event.endTime, 'HH:mm')}">17:00</span>
+                                            </span>
+                                        </small>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        <small th:text="${event.location}">Phnom Penh</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-user text-primary me-2"></i>
+                                        <small th:text="${event.organizer?.fullName ?: 'Unknown Organizer'}">John Doe</small>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="text-success fw-bold" th:if="${event.registrationFee == 0}">Free</span>
+                                        <span class="text-primary fw-bold" th:if="${event.registrationFee > 0}" 
+                                              th:text="'$' + ${event.registrationFee}">$10</span>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted d-block">Participants</small>
+                                        <small class="fw-bold" 
+                                               th:classappend="${event.currentParticipants >= event.maxParticipants} ? 'text-danger' : 'text-success'">
+                                            <span th:text="${event.currentParticipants}">0</span>/<span th:text="${event.maxParticipants}">50</span>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-transparent">
+                                <div class="d-flex gap-2">
+                                    <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-outline-primary flex-fill">
+                                        <i class="fas fa-eye me-1"></i>Details
+                                    </a>
+                    <button class="btn btn-primary flex-fill"
+                        th:if="${event.status == T(com.kamvithy.model.EventStatus).OPEN and event.currentParticipants < event.maxParticipants}"
+                                            onclick="registerForEvent(this)" 
+                                            th:data-event-id="${event.id}">
+                                        <i class="fas fa-user-plus me-1"></i>Register
+                                    </button>
+                                    <button class="btn btn-secondary flex-fill" disabled
+                        th:if="${event.status == T(com.kamvithy.model.EventStatus).FULL or event.currentParticipants >= event.maxParticipants}">
+                                        <i class="fas fa-users me-1"></i>Full
+                                    </button>
+                                    <button class="btn btn-secondary flex-fill" disabled
+                        th:if="${event.status == T(com.kamvithy.model.EventStatus).CLOSED}">
+                                        <i class="fas fa-lock me-1"></i>Closed
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No Events Message -->
+        <div class="row" th:if="${events == null or #lists.isEmpty(events)}">
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-calendar-times display-1 text-muted mb-3"></i>
+                        <h4 class="text-muted">No events found</h4>
+            <p class="text-muted mb-4" th:if="${(param.search != null and !#strings.isEmpty(param.search)) or (param.type != null and !#strings.isEmpty(param.type)) or (param.location != null and !#strings.isEmpty(param.location)) or (param.startDate != null and !#strings.isEmpty(param.startDate))}">
+                            Try adjusting your search criteria or 
+                            <a th:href="@{/events}" class="text-decoration-none">browse all events</a>.
+                        </p>
+            <p class="text-muted mb-4" th:if="${!((param.search != null and !#strings.isEmpty(param.search)) or (param.type != null and !#strings.isEmpty(param.type)) or (param.location != null and !#strings.isEmpty(param.location)) or (param.startDate != null and !#strings.isEmpty(param.startDate)))}">
+                            Be the first to know when new events are added!
+                        </p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a th:href="@{/register}" class="btn btn-primary">
+                                <i class="fas fa-bell me-2"></i>Get Notified
+                            </a>
+                            <a th:href="@{/}" class="btn btn-outline-primary">
+                                <i class="fas fa-home me-2"></i>Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script>
+            // Event registration function
+            function registerForEvent(button) {
+                const eventId = button.getAttribute('data-event-id');
+                
+                // Check if user is logged in
+                fetch('/api/auth/check')
+                    .then(response => {
+                        if (!response.ok) {
+                            // Redirect to login if not authenticated
+                            window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname);
+                            return;
+                        }
+                        
+                        // Proceed with registration
+                        button.disabled = true;
+                        button.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Registering...';
+                        
+                        fetch(`/api/events/${eventId}/register`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                button.innerHTML = '<i class="fas fa-check me-1"></i>Registered!';
+                                button.classList.remove('btn-primary');
+                                button.classList.add('btn-success');
+                                
+                                // Show success message
+                                showAlert('Successfully registered for the event!', 'success');
+                                
+                                // Update participant count
+                                setTimeout(() => location.reload(), 2000);
+                            } else {
+                                throw new Error(data.message || 'Registration failed');
+                            }
+                        })
+                        .catch(error => {
+                            button.disabled = false;
+                            button.innerHTML = '<i class="fas fa-user-plus me-1"></i>Register';
+                            showAlert(error.message || 'Registration failed. Please try again.', 'danger');
+                        });
+                    })
+                    .catch(error => {
+                        window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname);
+                    });
+            }
+            
+            // Show alert function
+            function showAlert(message, type) {
+                const alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                // Insert at top of container
+                const container = document.querySelector('.container');
+                container.insertAdjacentHTML('afterbegin', alertHtml);
+                
+                // Auto dismiss after 5 seconds
+                setTimeout(() => {
+                    const alert = container.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+            
+            // View toggle functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                const gridView = document.getElementById('grid-view');
+                const listView = document.getElementById('list-view');
+                const eventsGrid = document.getElementById('events-grid');
+                
+                if (listView && eventsGrid) {
+                    listView.addEventListener('change', function() {
+                        if (this.checked) {
+                            eventsGrid.classList.remove('row');
+                            eventsGrid.classList.add('list-view');
+                            
+                            // Adjust card classes for list view
+                            const cards = eventsGrid.querySelectorAll('.col-lg-4');
+                            cards.forEach(card => {
+                                card.className = 'col-12 mb-3';
+                            });
+                        }
+                    });
+                    
+                    gridView.addEventListener('change', function() {
+                        if (this.checked) {
+                            eventsGrid.classList.remove('list-view');
+                            eventsGrid.classList.add('row');
+                            
+                            // Restore card classes for grid view
+                            const cards = eventsGrid.querySelectorAll('.col-12');
+                            cards.forEach(card => {
+                                card.className = 'col-lg-4 col-md-6 mb-4';
+                            });
+                        }
+                    });
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

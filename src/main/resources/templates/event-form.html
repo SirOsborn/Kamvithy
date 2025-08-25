@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html layout:decorate="~{fragments/layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Event - Kamvithy</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        .preview-img { max-width: 100%; height: auto; display: none; }
+    </style>
+    <script>
+        function previewCover(input) {
+            const img = document.getElementById('coverPreview');
+            const file = input.files && input.files[0];
+            if (file) {
+                img.src = URL.createObjectURL(file);
+                img.style.display = 'block';
+            } else {
+                img.src = '';
+                img.style.display = 'none';
+            }
+        }
+    </script>
+    </head>
+<body>
+<div layout:fragment="content" class="container py-4">
+    <h1 class="h3 mb-3"><i class="fas fa-calendar-plus me-2"></i>Create Event</h1>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <form th:action="@{/organizer/events}" th:object="${event}" method="post" enctype="multipart/form-data" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" th:field="*{title}" required />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control" th:field="*{location}" required />
+        </div>
+        <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea rows="4" class="form-control" th:field="*{description}" required></textarea>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Start Time</label>
+            <input type="datetime-local" class="form-control" th:field="*{startTime}" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">End Time</label>
+            <input type="datetime-local" class="form-control" th:field="*{endTime}" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Max Participants</label>
+            <input type="number" class="form-control" th:field="*{maxParticipants}" min="1" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Registration Deadline</label>
+            <input type="datetime-local" class="form-control" th:field="*{registrationDeadline}" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Cover Image</label>
+            <input type="file" name="coverImage" class="form-control" accept="image/*" onchange="previewCover(this)" />
+            <img id="coverPreview" class="preview-img mt-2" alt="Cover preview" />
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Create</button>
+            <a th:href="@{/events}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+    
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Register - Kamvithy</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="card shadow-sm mt-5">
+                        <div class="card-header bg-success text-white text-center">
+                            <h4 class="mb-0">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Join Kamvithy
+                            </h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Register Form -->
+                            <form th:action="@{/register}" method="post" th:object="${user}" class="needs-validation" novalidate>
+                                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Full Name
+                                    </label>
+                                    <input type="text" 
+                                           class="form-control" 
+                                           th:class="${#fields.hasErrors('fullName')} ? 'form-control is-invalid' : 'form-control'"
+                                           id="fullName" 
+                                           th:field="*{fullName}" 
+                                           placeholder="Enter your full name"
+                                           required>
+                                    <div th:if="${#fields.hasErrors('fullName')}" class="invalid-feedback">
+                                        <span th:errors="*{fullName}">Full name error</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope me-2"></i>Email Address
+                                    </label>
+                                    <input type="email" 
+                                           class="form-control" 
+                                           th:class="${#fields.hasErrors('email')} ? 'form-control is-invalid' : 'form-control'"
+                                           id="email" 
+                                           th:field="*{email}" 
+                                           placeholder="Enter your email"
+                                           required>
+                                    <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback">
+                                        <span th:errors="*{email}">Email error</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="phoneNumber" class="form-label">
+                                        <i class="fas fa-phone me-2"></i>Phone Number
+                                    </label>
+                                    <input type="tel" 
+                                           class="form-control" 
+                                           th:class="${#fields.hasErrors('phoneNumber')} ? 'form-control is-invalid' : 'form-control'"
+                                           id="phoneNumber" 
+                                           th:field="*{phoneNumber}" 
+                                           placeholder="Enter your phone number"
+                                           required>
+                                    <div th:if="${#fields.hasErrors('phoneNumber')}" class="invalid-feedback">
+                                        <span th:errors="*{phoneNumber}">Phone number error</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">
+                                        <i class="fas fa-lock me-2"></i>Password
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password" 
+                                               class="form-control" 
+                                               th:class="${#fields.hasErrors('password')} ? 'form-control is-invalid' : 'form-control'"
+                                               id="password" 
+                                               th:field="*{password}" 
+                                               placeholder="Create a strong password"
+                                               minlength="6"
+                                               required>
+                                        <button class="btn btn-outline-secondary" 
+                                                type="button" 
+                                                onclick="togglePassword('password')">
+                                            <i class="fas fa-eye" id="password-icon"></i>
+                                        </button>
+                                    </div>
+                                    <div th:if="${#fields.hasErrors('password')}" class="invalid-feedback d-block">
+                                        <span th:errors="*{password}">Password error</span>
+                                    </div>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Password must be at least 6 characters long
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">
+                                        <i class="fas fa-lock me-2"></i>Confirm Password
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password" 
+                                               class="form-control" 
+                                               id="confirmPassword" 
+                                               name="confirmPassword" 
+                                               placeholder="Confirm your password"
+                                               minlength="6"
+                                               required>
+                                        <button class="btn btn-outline-secondary" 
+                                                type="button" 
+                                                onclick="togglePassword('confirmPassword')">
+                                            <i class="fas fa-eye" id="confirmPassword-icon"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the 
+                                        <a href="#" class="text-primary">Terms and Conditions</a>
+                                        and 
+                                        <a href="#" class="text-primary">Privacy Policy</a>
+                                    </label>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-user-plus me-2"></i>
+                                        Create Account
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Divider -->
+                            <div class="text-center my-4">
+                                <span class="text-muted">────── OR ──────</span>
+                            </div>
+
+                            <!-- Login Link -->
+                            <div class="text-center">
+                                <p class="mb-0">Already have an account?</p>
+                                <a th:href="@{/login}" class="btn btn-outline-primary">
+                                    <i class="fas fa-sign-in-alt me-2"></i>
+                                    Login
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back to Home -->
+                    <div class="text-center mt-3">
+                        <a th:href="@{/}" class="text-muted">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function togglePassword(fieldId) {
+                const field = document.getElementById(fieldId);
+                const icon = document.getElementById(fieldId + '-icon');
+                
+                if (field.type === 'password') {
+                    field.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    field.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+
+            // Password confirmation validation
+            document.getElementById('confirmPassword').addEventListener('input', function() {
+                const password = document.getElementById('password').value;
+                const confirmPassword = this.value;
+                
+                if (password !== confirmPassword) {
+                    this.setCustomValidity('Passwords do not match');
+                } else {
+                    this.setCustomValidity('');
+                }
+            });
+
+            // Bootstrap-style validation feedback
+            (function() {
+                const form = document.querySelector('form.needs-validation');
+                if (!form) return;
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

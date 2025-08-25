@@ -1,0 +1,14 @@
+uploads/
+*.log
+target/
+.idea/
+.vscode/
+*.iml
+
+# Do not commit env files or secrets
+.env
+.env.*
+!.env.example
+
+# Local data directories
+/data/

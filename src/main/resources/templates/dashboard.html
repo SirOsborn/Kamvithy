@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Dashboard - Kamvithy</title>
+    
+    
+</head>
+<body>
+<div layout:fragment="content" class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h3>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <p class="mb-2">Welcome back, <strong th:text="${currentUser != null ? currentUser.fullName : 'User'}">User</strong>.</p>
+                    <div class="small text-muted">Total registrations: <span th:text="${stats.totalRegistrations}">0</span> • Upcoming: <span th:text="${stats.upcomingCount}">0</span> • Past: <span th:text="${stats.pastCount}">0</span></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Upcoming events</h6>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${#lists.isEmpty(upcomingRegistrations)}" class="text-muted">No upcoming registrations.</div>
+                            <div class="list-group" th:if="${!#lists.isEmpty(upcomingRegistrations)}">
+                                <a class="list-group-item list-group-item-action" th:each="r : ${upcomingRegistrations}" th:href="@{'/events/' + ${r.event.id}}">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1" th:text="${r.event.title}">Title</h6>
+                                        <small th:text="${#temporals.format(r.event.startTime, 'yyyy-MM-dd HH:mm')}">Date</small>
+                                    </div>
+                                    <small class="text-muted" th:text="${r.event.location}">Location</small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Past events</h6>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${#lists.isEmpty(pastRegistrations)}" class="text-muted">No past registrations.</div>
+                            <div class="list-group" th:if="${!#lists.isEmpty(pastRegistrations)}">
+                                <a class="list-group-item list-group-item-action" th:each="r : ${pastRegistrations}" th:href="@{'/events/' + ${r.event.id}}">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1" th:text="${r.event.title}">Title</h6>
+                                        <small th:text="${#temporals.format(r.event.startTime, 'yyyy-MM-dd HH:mm')}">Date</small>
+                                    </div>
+                                    <small class="text-muted" th:text="${r.event.location}">Location</small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
